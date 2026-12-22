@@ -1,27 +1,52 @@
 format: jb-book
 root: index
 parts:
-  - caption: Mini-Tutorials
+  - caption: Tutorials
     chapters:
       - file: mini-tutorials/index
         sections:
+          - file: mini-tutorials/physics-1
           - file: mini-tutorials/lecture01
-          - file: mini-tutorials/lecture3a
-          - file: mini-tutorials/lecture7a_7b
+          - file: mini-tutorials/lecture01b
+          - file: mini-tutorials/lecture02a
+          - file: mini-tutorials/logic-01_intro
   - caption: Streams
     chapters:
       - file: streams/RL for GNC/description
         sections:
           - file: streams/RL for GNC/teams
+          - file: streams/RL for GNC/Tutorials/index
+            sections:
+              - file: streams/RL for GNC/Tutorials/01-Intro-to-RL
+              - file: streams/RL for GNC/Tutorials/02-Mathematical-Foundations-of-RL
+              - file: streams/RL for GNC/Tutorials/03-Dynamic-Programming
+                sections:
+                  - file: streams/RL for GNC/Tutorials/03-Dynamic-Programming-Demo
+              - file: streams/RL for GNC/Tutorials/04-Monte-Carlo
+                sections:
+                  - file: streams/RL for GNC/Tutorials/04-Monte-Carlo-Demo
+              - file: streams/RL for GNC/Tutorials/05-Temporal-Difference-and-SARSA
+                sections:
+                  - file: streams/RL for GNC/Tutorials/05-SARSA-Demo
+              - file: streams/RL for GNC/Tutorials/06-Q-Learning
+                sections:
+                  - file: streams/RL for GNC/Tutorials/06-Q-Learning-Demo
       - file: streams/SysID for UAVs/description
         sections:
-          - file: streams/SysID for UAVs/teams
-      - file: streams/Classical GNC/description
+          - file: streams/SysID for UAVs/tutorials/VIP_GP_tutorial
+      - file: streams/ATC and ADS-B Data Mining/description
         sections:
-          - file: streams/Classical GNC/teams
-      - file: streams/LLMs for UAVs/description
+          # - file: streams/ATC and ADS-B Data Mining/Tutorials/01-Grammar
+          - file: streams/ATC and ADS-B Data Mining/Tutorials/02-ATC English
+      - file: streams/Geospatial-Modeling/description
         sections:
-          - file: streams/LLMs for UAVs/teams
+          - file: streams/Geospatial-Modeling/Tutorials/01-Introduction-to-GIS
+          - file: streams/Geospatial-Modeling/Tutorials/02-Degrees-to-Meters
+          - file: streams/Geospatial-Modeling/Tutorials/03-Polygons-to-Prisms
+          # - file: streams/Geospatial-Modeling/Tutorials/04-Intro-to-Logic
+      - file: streams/CV for RunwayDetection/description
+      - file: streams/Wind Tunnel Testing/description
+      - file: streams/tailsitter/description
   - caption: Resources
     chapters:
       - file: resources/index
