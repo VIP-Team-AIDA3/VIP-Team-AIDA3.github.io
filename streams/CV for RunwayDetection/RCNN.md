@@ -70,7 +70,7 @@ R-CNN, introduced in 2014, keeps the structure of the previous SVM based classif
 
 ![](../../mini-tutorials/figures/rcnn_pipeline.png)
 
-## Segmentation search
+### Segmentation search
 
 We start by segmenting the image into several hundred small regions using the fast graph-based segmentation method mentioned in Felzenszwalb and Huttenlocher (2004). The image is modeled as an undirected graph $G = (V, E)$, with every pixel as a vertex, edges connecting neighbouring pixels, and the weight of an edge measuring how dissimilar the two pixels it connects are. A higher edge weight means that two pixels have more difference (such as in their color difference) and their probability of being merged is minimal.
 
@@ -106,7 +106,7 @@ Let $v_i, v_j$ be the vertices connected by the $q$th edge in the ordering. If $
 
  Because sorting the edges dominates the cost, the segmentation runs in linearithmic time, $O(m \log m)$ for $m$ edges, which is quick considering that the input size is most likely small.
 
-## Selective search
+### Selective search
 
 The fast grouping algorithm defined above is used to obtain the initial regions used for the hierarchical grouping algorithm for R-CNN. Selective search is another bottom-up algorithm, in which regions are merged based only on the highest similarity they have to a neighboring region and nothing else. We return all bounding boxes calculated during every iteration of this algorithm, as they all represent candidate object/feature locations and provide lots of variety (different sizes, shapes, aspect ratios) for when the boxes are processed by a CNN.
 
@@ -142,7 +142,7 @@ $$s_{fill}(r_i, r_j) = a_1 s_{color}(r_i, r_j) + a_2 s_{texture} (r_i, r_j) + a_
 
 where $a_i \in \{0, 1\}$ denotes whether that specific similarity measure is used or not.
 
-## Feature extraction
+### Feature extraction
 
 Selective search is run on the image to get around 2000 region proposals that might contain an object. These regions are then fed into a large convolutional neural network that extracts a fixed-length feature vector for each region.
 
@@ -153,13 +153,13 @@ The architecture itself, now known as the famous "AlexNet" architecture, is pre-
 
 For the R-CNN architecture, AlexNet was further trained on warped region proposals that selective search might return. The input for each region proposal is warped to a $227 \times 227$ RGB image, with the output being a $4096$ dimensional feature vector for each region.
 
-## Classification
+### Classification
 
 For each class, each extracted feature vector is scored using the SVM specifically trained for that class. Given all the scored regions in an image, NMS is applied (for each class independently), which rejects a region if it has an IoU with a higher scoring region exceeding some threshold.
 
 When training a binary classifier to detect a specific class, it's clear that an image region tightly enclosing that specific feature should be a positive example, and a background region a negative one. For creating training labels, an IoU overlap threshold is defined to determine whether or not a region is positive or negative. The fine-tuned hyperparameter was found to be $IoU = 0.3$ when comparing the true label to a proposed region box.
 
-## Time complexity
+### Time complexity
 
 The individual components of R-CNN are not expensive in themselves. It's simply that the majority of the cost comes from running them over and over. For example, each individual region proposal is run through the AlexNet architecture and converted into a feature vector, and each individual feature vector is then run through *all* the SVMs corresponding to each class. Then, for each individual class, NMS is then run to reduce overlap, which is $O(n log n)$. These all compound up to add significantly more time. The YOLO architecture improves on this by converting the formation of bounding boxes to be a regression problem, which will be the focus of the next tutorial.
 
