@@ -1,6 +1,6 @@
 # Mini Tutorial: R-CNN
 
-The previous tutorial focused on the foundations of computer vision, mainly focusing on CNNs and how they processed ../../mini-tutorials/figures. CNNs saw much use in the 1990s, but were overtaken by the rise of support vector machines (SVM). The focus of this tutorial will be on the role of the SVM in computer vision, culminating in the R-CNN architecture.
+The previous tutorial focused on the foundations of computer vision, mainly focusing on CNNs and how they processed images. CNNs saw much use in the 1990s, but were overtaken by the rise of support vector machines (SVM). The focus of this tutorial will be on the role of the SVM in computer vision, culminating in the R-CNN architecture.
 
 ## Perceptron
 
@@ -118,7 +118,7 @@ The similarity $s(r_i, r_j)$ is calculated using a combination of four measures:
 
 $$s_{color} (r_i, r_j) = \sum_{k = 1}^n min(c_i^k, c_j^k)$$
 
-**$s_{texture} (r_i, r_j)$**: measures texture similarity. A SIFT-like approach is utilized, in which Gaussian derivatives are taken in 8 orientations using $\sigma = 1$, each of which has 3 color channels. Similar to the previous measure, a histogram is extracted using a bin size of 10, resulting in a texture histogram $T_i = \{t_i^1, \cdots, t_i^n}$ for each region with dimensionality $n = 240$. The similarity is checked using their intersection:
+**$s_{texture} (r_i, r_j)$**: measures texture similarity. A SIFT-like approach is utilized, in which Gaussian derivatives are taken in 8 orientations using $\sigma = 1$, each of which has 3 color channels. Similar to the previous measure, a histogram is extracted using a bin size of 10, resulting in a texture histogram $T_i = \{t_i^1, \cdots, t_i^n\}$ for each region with dimensionality $n = 240$. The similarity is checked using their intersection:
 
 $$s_{texture} (r_i, r_j) = \sum_{k = 1}^n min(t_i^k, t_j^k)$$
 
@@ -138,7 +138,7 @@ We divide by $size(im)$ in order to remain consistent with $s_{size}$.
 
 The final similarity score is a combination of the above four measures:
 
-$$s_{fill}(r_i, r_j) = a_1 s_{color}(r_i, r_j) + a_2 s_{texture} (r_i, r_j) + a_3 s_{size}(r_i, r_j) + a_4 s_{fill}(r_i, r_j)$$
+$$s(r_i, r_j) = a_1 s_{color}(r_i, r_j) + a_2 s_{texture} (r_i, r_j) + a_3 s_{size}(r_i, r_j) + a_4 s_{fill}(r_i, r_j)$$
 
 where $a_i \in \{0, 1\}$ denotes whether that specific similarity measure is used or not.
 
